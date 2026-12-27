@@ -31,6 +31,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <string.h>
 #include <assert.h>
 #include <fcntl.h>
@@ -115,13 +116,13 @@ void dump_payload(const char *filename_input, const char *public_key_filename)
 
 	printf("magic:	            0x%x\n",	pBootImage->magic);
 	printf("version:	    0x%x\n",	pBootImage->version);
-	printf("headerLength:       0x%lx\n",	pBootImage->headerLength);
-	printf("chunkTableOffset:   0x%lx\n",	pBootImage->chunkTableOffset);
-	printf("ziChunkTableOffset: 0x%lx\n",	pBootImage->ziChunkTableOffset);
+	printf("headerLength:       0x%" PRIx64 "\n",	(uint64_t)pBootImage->headerLength);
+	printf("chunkTableOffset:   0x%" PRIx64 "\n",	(uint64_t)pBootImage->chunkTableOffset);
+	printf("ziChunkTableOffset: 0x%" PRIx64 "\n",	(uint64_t)pBootImage->ziChunkTableOffset);
 
 	for (unsigned int i = 0u; i < NR_CPUs; i++) {
 		printf("name[%u]:            >>%s<<\n",  i, pBootImage->hart[i].name);
-		printf("entryPoint[%u]:      0x%lx\n",	 i, pBootImage->hart[i].entryPoint);
+		printf("entryPoint[%u]:      0x%" PRIxPTR "\n",	 i, pBootImage->hart[i].entryPoint);
 		printf("privMode[%u]:        %u (%s)\n", i, pBootImage->hart[i].privMode,
 			privModeToString(pBootImage->hart[i].privMode));
 		printf("flags[%u]:           %x\n",	 i, pBootImage->hart[i].flags);
@@ -197,9 +198,9 @@ void dump_payload(const char *filename_input, const char *public_key_filename)
 			lastOwner = bootChunk.owner;
 		}
 
-		debug_printf(3, "\t%d / %lx / %lx / %lx / %x\n",
+		debug_printf(3, "\t%d / %" PRIxPTR " / %" PRIxPTR " / %" PRIx64 " / %x\n",
 			bootChunk.owner, bootChunk.loadAddr, bootChunk.execAddr,
-			bootChunk.size, bootChunk.crc32);
+			(uint64_t)bootChunk.size, bootChunk.crc32);
 
 		chunkOffset += (off_t)sizeof(struct HSS_BootChunkDesc);
 		totalChunkCount++;
@@ -231,7 +232,8 @@ void dump_payload(const char *filename_input, const char *public_key_filename)
 			lastOwner = ziChunk.owner;
 		}
 
-		debug_printf(0, "\t%d / %lx / %lx\n", ziChunk.owner, ziChunk.execAddr, ziChunk.size);
+		debug_printf(0, "\t%d / %" PRIxPTR " / %" PRIx64 "\n",
+			ziChunk.owner, (uintptr_t)ziChunk.execAddr, (uint64_t)ziChunk.size);
 
 		chunkOffset += (off_t) sizeof(struct HSS_BootZIChunkDesc);
 		totalChunkCount++;
