@@ -96,6 +96,7 @@ endif
 
 $(TARGET-envm-wrapper): LIBS:=
 $(TARGET-envm-wrapper): $(COMPRESSED_TARGET) $(OBJS-envm-wrapper)
+	set -e
 	$(call main-build-target,envm-wrapper)
 	@$(ECHO) " BIN       `basename $@ .elf`.bin"
 	$(OBJCOPY) -O binary $(BINDIR)/$@ $(BINDIR)/`basename $@ .elf`.bin
