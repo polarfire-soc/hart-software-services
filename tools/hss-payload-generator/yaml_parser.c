@@ -543,7 +543,7 @@ static void Handle_STATE_HART_ENTRY_POINTS_U54_1(yaml_event_t *pEvent)
 		break;
 
 	case YAML_SCALAR_EVENT:
-		entry_point = (uintptr_t)strtoul((char *)pEvent->data.scalar.value, NULL, 0);
+		entry_point = (uintptr_t)strtoull((char *)pEvent->data.scalar.value, NULL, 0);
 		bootImage.hart[0].entryPoint = entry_point;
 
 		debug_printf(1, "\tEntry Point U54_1 is %p\n", (void *)entry_point);
@@ -572,7 +572,7 @@ static void Handle_STATE_HART_ENTRY_POINTS_U54_2(yaml_event_t *pEvent)
 		break;
 
 	case YAML_SCALAR_EVENT:
-		entry_point = (uintptr_t)strtoul((char *)pEvent->data.scalar.value, NULL, 0);
+		entry_point = (uintptr_t)strtoull((char *)pEvent->data.scalar.value, NULL, 0);
 		bootImage.hart[1].entryPoint = entry_point;
 
 		debug_printf(1, "\tEntry Point U54_2 is %p\n", (void *)entry_point);
@@ -601,7 +601,7 @@ static void Handle_STATE_HART_ENTRY_POINTS_U54_3(yaml_event_t *pEvent)
 		break;
 
 	case YAML_SCALAR_EVENT:
-		entry_point = (uintptr_t)strtoul((char *)pEvent->data.scalar.value, NULL, 0);
+		entry_point = (uintptr_t)strtoull((char *)pEvent->data.scalar.value, NULL, 0);
 		bootImage.hart[2].entryPoint = entry_point;
 
 		debug_printf(1, "\tEntry Point U54_3 is %p\n", (void *)entry_point);
@@ -630,7 +630,7 @@ static void Handle_STATE_HART_ENTRY_POINTS_U54_4(yaml_event_t *pEvent)
 		break;
 
 	case YAML_SCALAR_EVENT:
-		entry_point = (uintptr_t)strtoul((char *)pEvent->data.scalar.value, NULL, 0);
+		entry_point = (uintptr_t)strtoull((char *)pEvent->data.scalar.value, NULL, 0);
 		bootImage.hart[3].entryPoint = entry_point;
 
 		debug_printf(1, "\tEntry Point U54_4 is %p\n", (void *)entry_point);
@@ -848,7 +848,7 @@ static void Handle_STATE_NEW_PAYLOAD_EXEC_ADDR(yaml_event_t *pEvent)
 		break;
 
 	case YAML_SCALAR_EVENT:
-		base_exec_addr = (uintptr_t)strtoul((char *)pEvent->data.scalar.value, NULL, 0);
+		base_exec_addr = (uintptr_t)strtoull((char *)pEvent->data.scalar.value, NULL, 0);
 
 		debug_printf(1, "\texec_addr is %p\n", (void *)base_exec_addr);
 		Do_State_Transition(STATE_NEW_PAYLOAD);
